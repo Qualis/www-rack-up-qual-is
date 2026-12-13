@@ -71,9 +71,9 @@ function createMockAudioContext(state = "running"): MockAudioContext {
 }
 
 function constructorFor(context: MockAudioContext) {
-  return vi.fn(() => context) as unknown as new (
-    options?: AudioContextOptions
-  ) => AudioContext;
+  return vi.fn(function () {
+    return context;
+  }) as unknown as new (options?: AudioContextOptions) => AudioContext;
 }
 
 afterEach(() => {
@@ -322,7 +322,7 @@ describe("createRestAlert", () => {
   it("should stay silent rather than throwing when the audio context cannot be created", () => {
     const alert = createRestAlert(
       () =>
-        vi.fn(() => {
+        vi.fn(function () {
           throw new Error("too many audio contexts");
         }) as unknown as new (options?: AudioContextOptions) => AudioContext
     );

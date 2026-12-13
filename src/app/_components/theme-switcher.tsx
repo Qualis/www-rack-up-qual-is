@@ -62,10 +62,7 @@ const Switch = () => {
 
   const handleModeSwitch = () => {
     const index = modes.indexOf(mode);
-    const nextMode = modes[(index + 1) % modes.length];
-    if (nextMode) {
-      setMode(nextMode);
-    }
+    setMode(modes[(index + 1) % modes.length]!);
   };
   return (
     <button
